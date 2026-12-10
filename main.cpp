@@ -1,275 +1,198 @@
-#include <climits>
-#include <algorithm>
-#include <iostream>
-#include <vector>
-#include <queue>
-#include <string>
-using namespace std;
+// CyberGuard - Network Defense Simulator (console version)
+// CS1121 Computer Science II - Final Project
+// Khalid Alhamami
+//
+// Build:  g++ -std=c++17 -O2 -static -o CyberGuard.exe main.cpp
+// Run:    CyberGuard.exe              (interactive menu)
+//         CyberGuard.exe --echo < tests\test_script.txt   (scripted run, inputs echoed)
 
-struct Device {
-    int id;
-    string name;
-    string ip;
-    int vulnerabilities;
-};
+#include "include/cyberguard.h"
 
-struct Edge {
-    int to;
-    int risk;
-};
+Network net;
+bool echoInput = false;
 
-vector<Device> devices;
-vector<vector<Edge>> network;
-
-int findDevice(int id) {
-    for (int i = 0; i < devices.size(); i++) {
-        if (devices[i].id == id)
-            return i;
+// Reads one line. Returns false at end of input.
+bool readLine(const string& prompt, string& line) {
+    cout << prompt;
+    if (!getline(cin, line)) {
+        cout << "\n";
+        return false;
     }
-    return -1;
+    if (!line.empty() && line.back() == '\r')
+        line.pop_back();
+    if (echoInput)
+        cout << line << "\n";
+    return true;
 }
 
-void addDevice(int id, string name, string ip, int vulnerabilities) {
-    if (findDevice(id) != -1)
+// Keeps asking until a whole number is typed. Returns false at end of input.
+bool readInt(const string& prompt, int& value) {
+    string line;
+    while (readLine(prompt, line)) {
+        if (Network::toInt(line, value))
+            return true;
+        cout << "Invalid input: please type a whole number.\n";
+    }
+    return false;
+}
+
+string findDataFile(const string& name) {
+    string candidates[] = {"data/" + name, "../data/" + name, "../../data/" + name};
+    for (const string& path : candidates) {
+        ifstream test(path);
+        if (test)
+            return path;
+    }
+    return "data/" + name;
+}
+
+void showMenu() {
+    cout << "\n================ CyberGuard Menu ================\n";
+    net.summary(cout);
+    cout << " 1  Load network file          12  Undo last action\n"
+         << " 2  List devices by ID (AVL)   13  Reachability (BFS)\n"
+         << " 3  Rank by vulnerability      14  Network segments (DFS)\n"
+         << " 4  Show connections           15  Lowest-risk path (Dijkstra)\n"
+         << " 5  Search device by ID        16  Secure backbone (MST)\n"
+         << " 6  Search device by IP        17  Add security alert\n"
+         << " 7  Add device                 18  Show alerts\n"
+         << " 8  Remove device              19  Process next alert\n"
+         << " 9  Connect devices            20  Process all alerts\n"
+         << "10  Disconnect devices         21  Add ordinary task\n"
+         << "11  Isolate compromised device 22  Run next task / show tasks\n"
+         << "23  Show hash tables            0  Exit\n";
+}
+
+void loadMenu() {
+    cout << "  1 = original 6-device network\n"
+         << "  2 = larger 20-device network\n"
+         << "  3 = disconnected network\n"
+         << "  or type a file path\n";
+    string choice;
+    if (!readLine("Network: ", choice))
         return;
-
-    devices.push_back({id, name, ip, vulnerabilities});
-    network.push_back(vector<Edge>());
+    choice = Network::trim(choice);
+    string path;
+    if (choice == "1")
+        path = findDataFile("original6.txt");
+    else if (choice == "2")
+        path = findDataFile("large20.txt");
+    else if (choice == "3")
+        path = findDataFile("disconnected.txt");
+    else
+        path = choice;
+    net.loadFromFile(path, cout);
 }
 
-void connectDevices(int first, int second, int risk) {
-    int a = findDevice(first);
-    int b = findDevice(second);
+int main(int argc, char* argv[]) {
+    for (int i = 1; i < argc; i++)
+        if (string(argv[i]) == "--echo")
+            echoInput = true;
 
-    if (a == -1 || b == -1 || a == b || risk < 0)
-        return;
+    cout << "CyberGuard - Network Defense Simulator\n";
+    net.loadFromFile(findDataFile("original6.txt"), cout);
 
-    network[a].push_back({b, risk});
-    network[b].push_back({a, risk});
-}
-
-void showDevices() {
-    cout << "\n--- Network Devices ---\n";
-
-    for (const Device& d : devices) {
-        cout << d.id << " | " << d.name
-             << " | " << d.ip
-             << " | Vulnerabilities: "
-             << d.vulnerabilities << endl;
-    }
-}
-
-void showConnections() {
-    cout << "\n--- Network Connections ---\n";
-
-    for (int i = 0; i < devices.size(); i++) {
-        cout << devices[i].name << ": ";
-
-        for (const Edge& e : network[i]) {
-            cout << devices[e.to].name
-                 << "(Risk: " << e.risk << ") ";
-        }
-
-        cout << endl;
-    }
-}
-
-void bfs(int id) {
-    int start = findDevice(id);
-
-    if (start == -1) {
-        cout << "Device not found.\n";
-        return;
-    }
-
-    vector<int> distance(devices.size(), -1);
-    queue<int> q;
-
-    distance[start] = 0;
-    q.push(start);
-
-    cout << "\n--- Compromised Device Reachability (BFS) ---\n";
-
-    while (!q.empty()) {
-        int current = q.front();
-        q.pop();
-
-        cout << devices[current].name
-             << " | Hops: " << distance[current] << endl;
-
-        for (const Edge& e : network[current]) {
-            if (distance[e.to] == -1) {
-                distance[e.to] = distance[current] + 1;
-                q.push(e.to);
-            }
-        }
-    }
-}
-
-
-void dfs(int current, vector<bool>& visited) {
-    visited[current] = true;
-    cout << devices[current].name << " ";
-
-    for (const Edge& e : network[current]) {
-        if (!visited[e.to])
-            dfs(e.to, visited);
-    }
-}
-
-void showSegments() {
-    vector<bool> visited(devices.size(), false);
-    int segments = 0;
-
-    cout << "\n--- Network Segments (DFS) ---\n";
-
-    for (int i = 0; i < devices.size(); i++) {
-        if (!visited[i]) {
-            segments++;
-            cout << "Segment " << segments << ": ";
-            dfs(i, visited);
-            cout << endl;
-        }
-    }
-
-    cout << "Total segments: " << segments << endl;
-}
-
-void lowestRiskPath(int first, int last) {
-    int start = findDevice(first);
-    int target = findDevice(last);
-
-    if (start == -1 || target == -1) {
-        cout << "Device not found.\n";
-        return;
-    }
-
-    int n = devices.size();
-    vector<int> dist(n, INT_MAX);
-    vector<int> previous(n, -1);
-    vector<bool> visited(n, false);
-
-    dist[start] = 0;
-
-    for (int i = 0; i < n; i++) {
-        int current = -1;
-
-        for (int j = 0; j < n; j++) {
-            if (!visited[j] &&
-                (current == -1 || dist[j] < dist[current]))
-                current = j;
-        }
-
-        if (current == -1 || dist[current] == INT_MAX)
+    while (true) {
+        showMenu();
+        int choice;
+        if (!readInt("Choose an option: ", choice))
             break;
 
-        visited[current] = true;
+        int id, second, number;
+        string text, name, ip;
 
-        for (const Edge& e : network[current]) {
-            if (!visited[e.to] &&
-                dist[current] + e.risk < dist[e.to]) {
-                dist[e.to] = dist[current] + e.risk;
-                previous[e.to] = current;
-            }
+        switch (choice) {
+        case 0:
+            cout << "Goodbye.\n";
+            return 0;
+        case 1:
+            loadMenu();
+            break;
+        case 2:
+            net.listById(cout);
+            break;
+        case 3:
+            net.rankByVulnerability(cout);
+            break;
+        case 4:
+            net.showConnections(cout);
+            break;
+        case 5:
+            if (readInt("Device ID: ", id))
+                net.searchById(id, cout);
+            break;
+        case 6:
+            if (readLine("IP address: ", ip))
+                net.searchByIp(Network::trim(ip), cout);
+            break;
+        case 7:
+            if (readInt("New device ID: ", id) && readLine("Name: ", name) &&
+                readLine("IP address: ", ip) && readInt("Vulnerability count: ", number))
+                net.addDevice(id, Network::trim(name), Network::trim(ip), number, cout);
+            break;
+        case 8:
+            if (readInt("Device ID to remove: ", id))
+                net.removeDevice(id, cout);
+            break;
+        case 9:
+            if (readInt("First device ID: ", id) && readInt("Second device ID: ", second) &&
+                readInt("Risk (1-100): ", number))
+                net.connect(id, second, number, cout);
+            break;
+        case 10:
+            if (readInt("First device ID: ", id) && readInt("Second device ID: ", second))
+                net.disconnect(id, second, cout);
+            break;
+        case 11:
+            if (readInt("Compromised device ID: ", id))
+                net.isolate(id, cout);
+            break;
+        case 12:
+            net.undo(cout);
+            break;
+        case 13:
+            if (readInt("Compromised device ID: ", id))
+                net.reachability(id, cout);
+            break;
+        case 14:
+            net.segments(cout);
+            break;
+        case 15:
+            if (readInt("Start device ID: ", id) && readInt("Destination device ID: ", second))
+                net.lowestRiskPath(id, second, cout);
+            break;
+        case 16:
+            net.minimumSpanningTree(cout);
+            break;
+        case 17:
+            if (readInt("Severity (1-10): ", number) && readInt("Device ID: ", id) &&
+                readLine("Message: ", text))
+                net.addAlert(number, id, Network::trim(text), cout);
+            break;
+        case 18:
+            net.showAlerts(cout);
+            break;
+        case 19:
+            net.processNextAlert(cout);
+            break;
+        case 20:
+            net.processAllAlerts(cout);
+            break;
+        case 21:
+            if (readLine("Task description: ", text))
+                net.addTask(Network::trim(text), cout);
+            break;
+        case 22:
+            net.runNextTask(cout);
+            net.showTasks(cout);
+            break;
+        case 23:
+            net.showHashTables(cout);
+            break;
+        default:
+            cout << "Invalid option: choose a number from 0 to 23.\n";
         }
     }
-
-    cout << "\n--- Lowest Risk Path (Dijkstra) ---\n";
-
-    if (dist[target] == INT_MAX) {
-        cout << "No available path.\n";
-        return;
-    }
-
-    vector<int> path;
-
-    for (int v = target; v != -1; v = previous[v])
-        path.push_back(v);
-
-    for (int i = (int)path.size() - 1; i >= 0; i--) {
-        cout << devices[path[i]].name;
-
-        if (i > 0)
-            cout << " -> ";
-    }
-
-    cout << "\nTotal risk: " << dist[target] << endl;
-}
-
-struct Alert {
-    string message;
-    int severity;
-
-    bool operator<(const Alert& other) const {
-        return severity < other.severity;
-    }
-};
-
-priority_queue<Alert> alerts;
-
-void processAlerts() {
-    cout << "\n--- Security Alerts ---\n";
-
-    while (!alerts.empty()) {
-        Alert a = alerts.top();
-        alerts.pop();
-
-        cout << "Severity " << a.severity
-             << ": " << a.message << endl;
-    }
-}
-
-void sortByVulnerabilities() {
-    vector<Device> sorted = devices;
-
-    for (int i = 0; i < (int)sorted.size() - 1; i++) {
-        for (int j = 0; j < (int)sorted.size() - i - 1; j++) {
-            if (sorted[j].vulnerabilities <
-                sorted[j + 1].vulnerabilities) {
-                swap(sorted[j], sorted[j + 1]);
-            }
-        }
-    }
-
-    cout << "\n--- Devices Ranked by Vulnerabilities ---\n";
-
-    for (const Device& d : sorted) {
-        cout << d.name << ": "
-             << d.vulnerabilities << endl;
-    }
-}
-
-
-int main() {
-    cout << "CyberGuard - Network Defense Simulator\n";
-
-    addDevice(1, "Router", "192.168.1.1", 1);
-    addDevice(2, "Firewall", "192.168.1.2", 0);
-    addDevice(3, "Web Server", "192.168.1.3", 3);
-    addDevice(4, "Database", "192.168.1.4", 2);
-    addDevice(5, "Workstation", "192.168.1.5", 4);
-    addDevice(6, "Backup Server", "192.168.1.6", 1);
-
-    connectDevices(1, 2, 2);
-    connectDevices(2, 3, 3);
-    connectDevices(2, 5, 5);
-    connectDevices(3, 4, 4);
-    connectDevices(4, 6, 2);
-    connectDevices(5, 3, 6);
-
-    showDevices();
-    showConnections();
-    bfs(5);
-
-    showSegments();
-lowestRiskPath(1, 6);
-
-alerts.push({"Suspicious login attempt", 3});
-alerts.push({"Workstation compromised", 9});
-alerts.push({"Unexpected network traffic", 5});
-
-processAlerts();
-sortByVulnerabilities();
-
+    cout << "End of input. Goodbye.\n";
     return 0;
 }

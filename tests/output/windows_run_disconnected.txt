@@ -1,0 +1,362 @@
+CyberGuard - Network Defense Simulator
+Loaded 6 devices and 6 links from original6.txt
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 1
+  1 = original 6-device network
+  2 = larger 20-device network
+  3 = disconnected network
+  or type a file path
+Network: 3
+Loaded 11 devices and 9 links from disconnected.txt
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 2
+--- Devices by ID (AVL inorder, tree height 4) ---
+201 | Office Router | 172.16.0.1 | vulnerabilities: 1 | links: 1
+202 | Office Switch | 172.16.0.2 | vulnerabilities: 0 | links: 3
+203 | Reception PC | 172.16.0.10 | vulnerabilities: 4 | links: 2
+204 | Manager PC | 172.16.0.11 | vulnerabilities: 3 | links: 2
+205 | Lab Router | 172.16.1.1 | vulnerabilities: 2 | links: 2
+206 | Lab Server | 172.16.1.10 | vulnerabilities: 5 | links: 2
+207 | Lab PC 1 | 172.16.1.20 | vulnerabilities: 6 | links: 2
+208 | Lab PC 2 | 172.16.1.21 | vulnerabilities: 2 | links: 2
+209 | Sensor Hub | 172.16.2.1 | vulnerabilities: 7 | links: 1
+210 | Door Controller | 172.16.2.2 | vulnerabilities: 9 | links: 1
+211 | Standalone Kiosk | 172.16.3.5 | vulnerabilities: 3 | links: 0
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 201 202 203 204
+Segment 2: 205 206 208 207
+Segment 3: 209 210
+Segment 4: 211
+Total segments: 4
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 13
+Compromised device ID: 206
+--- Reachability from Lab Server (BFS) ---
+Lab Server (ID 206) | hops: 0
+Lab Router (ID 205) | hops: 1
+Lab PC 2 (ID 208) | hops: 1
+Lab PC 1 (ID 207) | hops: 2
+Reachable: 4 of 11 devices.
+Not reachable (different segment): 201 202 203 204 209 210 211
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 13
+Compromised device ID: 211
+--- Reachability from Standalone Kiosk (BFS) ---
+Standalone Kiosk (ID 211) | hops: 0
+Reachable: 1 of 11 devices.
+Not reachable (different segment): 201 202 203 204 205 206 207 208 209 210
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 201
+Destination device ID: 206
+--- Lowest-risk path 201 -> 206 (Dijkstra) ---
+No available path: the devices are in different segments.
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 205
+Destination device ID: 208
+--- Lowest-risk path 205 -> 208 (Dijkstra) ---
+Lab Router (205) -> Lab Server (206) -> Lab PC 2 (208)
+Total risk: 5
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 16
+--- Secure backbone: minimum spanning tree (Kruskal) ---
+201 Office Router - 202 Office Switch (risk 1)
+207 Lab PC 1 - 208 Lab PC 2 (risk 1)
+203 Reception PC - 204 Manager PC (risk 2)
+206 Lab Server - 208 Lab PC 2 (risk 2)
+202 Office Switch - 204 Manager PC (risk 3)
+205 Lab Router - 206 Lab Server (risk 3)
+209 Sensor Hub - 210 Door Controller (risk 4)
+Links kept: 7 of 9. Total backbone risk: 16
+The network is disconnected: this is a minimum spanning forest with 4 separate parts.
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 9
+First device ID: 204
+Second device ID: 205
+Risk (1-100): 3
+Linked 204 <-> 205 (risk 3).
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 10 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 201 202 203 204 205 206 208 207
+Segment 2: 209 210
+Segment 3: 211
+Total segments: 3
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 10 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 201
+Destination device ID: 206
+--- Lowest-risk path 201 -> 206 (Dijkstra) ---
+Office Router (201) -> Office Switch (202) -> Manager PC (204) -> Lab Router (205) -> Lab Server (206)
+Total risk: 10
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 10 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: removed link 204-205.
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 201 202 203 204
+Segment 2: 205 206 208 207
+Segment 3: 209 210
+Segment 4: 211
+Total segments: 4
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 8
+Device ID to remove: 202
+Removed device 202 (Office Switch) and 3 link(s).
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 10 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 201
+Segment 2: 203 204
+Segment 3: 205 206 208 207
+Segment 4: 209 210
+Segment 5: 211
+Total segments: 5
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 10 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: restored device 202 (Office Switch) and 3 link(s).
+
+================ CyberGuard Menu ================
+Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 0
+Goodbye.

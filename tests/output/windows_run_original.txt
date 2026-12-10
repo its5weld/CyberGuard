@@ -1,0 +1,981 @@
+CyberGuard - Network Defense Simulator
+Loaded 6 devices and 6 links from original6.txt
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 2
+--- Devices by ID (AVL inorder, tree height 3) ---
+1 | Router | 192.168.1.1 | vulnerabilities: 1 | links: 1
+2 | Firewall | 192.168.1.2 | vulnerabilities: 0 | links: 3
+3 | Web Server | 192.168.1.3 | vulnerabilities: 3 | links: 3
+4 | Database | 192.168.1.4 | vulnerabilities: 2 | links: 2
+5 | Workstation | 192.168.1.5 | vulnerabilities: 4 | links: 2
+6 | Backup Server | 192.168.1.6 | vulnerabilities: 1 | links: 1
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 3
+--- Devices ranked by vulnerabilities (bubble sort) ---
+1. Workstation (ID 5): 4
+2. Web Server (ID 3): 3
+3. Database (ID 4): 2
+4. Router (ID 1): 1
+5. Backup Server (ID 6): 1
+6. Firewall (ID 2): 0
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 4
+--- Network connections (6 links) ---
+1 Router: 2(risk 2) 
+2 Firewall: 1(risk 2) 3(risk 3) 5(risk 5) 
+3 Web Server: 2(risk 3) 4(risk 4) 5(risk 6) 
+4 Database: 3(risk 4) 6(risk 2) 
+5 Workstation: 2(risk 5) 3(risk 6) 
+6 Backup Server: 4(risk 2) 
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 5
+Device ID: 4
+Search ID 4: found after 1 probe(s).
+4 | Database | 192.168.1.4 | vulnerabilities: 2 | links: 2
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 5
+Device ID: 42
+Search ID 42: not found (1 probe(s)).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 6
+IP address: 192.168.1.5
+Search IP 192.168.1.5: found after 1 probe(s).
+5 | Workstation | 192.168.1.5 | vulnerabilities: 4 | links: 2
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 6
+IP address: 10.9.9.9
+Search IP 10.9.9.9: not found (1 probe(s)).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 13
+Compromised device ID: 5
+--- Reachability from Workstation (BFS) ---
+Workstation (ID 5) | hops: 0
+Firewall (ID 2) | hops: 1
+Web Server (ID 3) | hops: 1
+Router (ID 1) | hops: 2
+Database (ID 4) | hops: 2
+Backup Server (ID 6) | hops: 3
+Reachable: 6 of 6 devices.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 1 2 3 4 6 5
+Total segments: 1
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 1
+Destination device ID: 6
+--- Lowest-risk path 1 -> 6 (Dijkstra) ---
+Router (1) -> Firewall (2) -> Web Server (3) -> Database (4) -> Backup Server (6)
+Total risk: 11
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 16
+--- Secure backbone: minimum spanning tree (Kruskal) ---
+1 Router - 2 Firewall (risk 2)
+4 Database - 6 Backup Server (risk 2)
+2 Firewall - 3 Web Server (risk 3)
+3 Web Server - 4 Database (risk 4)
+2 Firewall - 5 Workstation (risk 5)
+Links kept: 5 of 6. Total backbone risk: 16
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 17
+Severity (1-10): 3
+Device ID: 1
+Message: Suspicious login attempt
+Alert #1 queued (severity 3, device 1). Alerts waiting: 1
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 1 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 17
+Severity (1-10): 9
+Device ID: 5
+Message: Workstation compromised
+Alert #2 queued (severity 9, device 5). Alerts waiting: 2
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 2 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 17
+Severity (1-10): 5
+Device ID: 3
+Message: Unexpected network traffic
+Alert #3 queued (severity 5, device 3). Alerts waiting: 3
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 3 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 17
+Severity (1-10): 9
+Device ID: 4
+Message: Database exfiltration
+Alert #4 queued (severity 9, device 4). Alerts waiting: 4
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 4 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 18
+--- Alerts waiting (4, highest severity first) ---
+#2 severity 9 | device 5 | Workstation compromised
+#4 severity 9 | device 4 | Database exfiltration
+#3 severity 5 | device 3 | Unexpected network traffic
+#1 severity 3 | device 1 | Suspicious login attempt
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 4 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 19
+Processing alert #2: severity 9 | device 5 | Workstation compromised
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 3 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 20
+--- Processing all alerts by severity ---
+Processing alert #4: severity 9 | device 4 | Database exfiltration
+Processing alert #3: severity 5 | device 3 | Unexpected network traffic
+Processing alert #1: severity 3 | device 1 | Suspicious login attempt
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 21
+Task description: Patch web server
+Task queued. Tasks waiting: 1
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 21
+Task description: Rotate admin passwords
+Task queued. Tasks waiting: 2
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 2 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 22
+Running task: Patch web server (tasks left: 1)
+--- Tasks waiting (1, first in first out) ---
+1. Rotate admin passwords
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 11
+Compromised device ID: 3
+Isolated device 3 (Web Server): cut 3 link(s): 3-2 3-4 3-5
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 4
+--- Network connections (3 links) ---
+1 Router: 2(risk 2) 
+2 Firewall: 1(risk 2) 5(risk 5) 
+3 Web Server: (no links)
+4 Database: 6(risk 2) 
+5 Workstation: 2(risk 5) 
+6 Backup Server: 4(risk 2) 
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 1
+Destination device ID: 6
+--- Lowest-risk path 1 -> 6 (Dijkstra) ---
+No available path: the devices are in different segments.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 1 2 5
+Segment 2: 3
+Segment 3: 4 6
+Total segments: 3
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: reconnected device 3 (3 link(s) restored).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 1
+Destination device ID: 6
+--- Lowest-risk path 1 -> 6 (Dijkstra) ---
+Router (1) -> Firewall (2) -> Web Server (3) -> Database (4) -> Backup Server (6)
+Total risk: 11
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 8
+Device ID to remove: 2
+Removed device 2 (Firewall) and 3 link(s).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 5
+Device ID: 2
+Search ID 2: not found (6 probe(s)).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 6
+IP address: 192.168.1.2
+Search IP 192.168.1.2: not found (6 probe(s)).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 4
+--- Network connections (3 links) ---
+1 Router: (no links)
+3 Web Server: 4(risk 4) 5(risk 6) 
+4 Database: 6(risk 2) 3(risk 4) 
+5 Workstation: 3(risk 6) 
+6 Backup Server: 4(risk 2) 
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 1
+Segment 2: 3 4 6 5
+Total segments: 2
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 5
+Destination device ID: 6
+--- Lowest-risk path 5 -> 6 (Dijkstra) ---
+Workstation (5) -> Web Server (3) -> Database (4) -> Backup Server (6)
+Total risk: 12
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 7
+New device ID: 7
+Name: IDS Sensor
+IP address: 192.168.1.7
+Vulnerability count: 0
+Added device 7 (IDS Sensor, 192.168.1.7). ID hash: home slot 0, stored after 1 probe(s).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 2
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 9
+First device ID: 7
+Second device ID: 3
+Risk (1-100): 2
+Linked 7 <-> 3 (risk 2).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 4 | alerts: 0 | tasks: 1 | undo steps: 3
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 2
+--- Devices by ID (AVL inorder, tree height 3) ---
+1 | Router | 192.168.1.1 | vulnerabilities: 1 | links: 0
+3 | Web Server | 192.168.1.3 | vulnerabilities: 3 | links: 3
+4 | Database | 192.168.1.4 | vulnerabilities: 2 | links: 2
+5 | Workstation | 192.168.1.5 | vulnerabilities: 4 | links: 1
+6 | Backup Server | 192.168.1.6 | vulnerabilities: 1 | links: 1
+7 | IDS Sensor | 192.168.1.7 | vulnerabilities: 0 | links: 1
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 4 | alerts: 0 | tasks: 1 | undo steps: 3
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: removed link 7-3.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 2
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: removed the added device 7.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 5 | links: 3 | alerts: 0 | tasks: 1 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: restored device 2 (Firewall) and 3 link(s).
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 2
+--- Devices by ID (AVL inorder, tree height 3) ---
+1 | Router | 192.168.1.1 | vulnerabilities: 1 | links: 1
+2 | Firewall | 192.168.1.2 | vulnerabilities: 0 | links: 3
+3 | Web Server | 192.168.1.3 | vulnerabilities: 3 | links: 3
+4 | Database | 192.168.1.4 | vulnerabilities: 2 | links: 2
+5 | Workstation | 192.168.1.5 | vulnerabilities: 4 | links: 2
+6 | Backup Server | 192.168.1.6 | vulnerabilities: 1 | links: 1
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 4
+--- Network connections (6 links) ---
+1 Router: 2(risk 2) 
+2 Firewall: 1(risk 2) 5(risk 5) 3(risk 3) 
+3 Web Server: 4(risk 4) 5(risk 6) 2(risk 3) 
+4 Database: 6(risk 2) 3(risk 4) 
+5 Workstation: 3(risk 6) 2(risk 5) 
+6 Backup Server: 4(risk 2) 
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 23
+ID hash table (capacity 11, entries 6, tombstones 1)
+  [0] (deleted)
+  [1] -
+  [2] -
+  [3] -
+  [4] -
+  [5] 1 -> device #0
+  [6] 2 -> device #1
+  [7] 3 -> device #2
+  [8] 4 -> device #3
+  [9] 5 -> device #4
+  [10] 6 -> device #5
+IP hash table (capacity 11, entries 6, tombstones 1)
+  [0] 192.168.1.4 -> device #3
+  [1] 192.168.1.5 -> device #4
+  [2] 192.168.1.6 -> device #5
+  [3] (deleted)
+  [4] -
+  [5] -
+  [6] -
+  [7] -
+  [8] 192.168.1.1 -> device #0
+  [9] 192.168.1.2 -> device #1
+  [10] 192.168.1.3 -> device #2
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: abc
+Invalid input: please type a whole number.
+Choose an option: 99
+Invalid option: choose a number from 0 to 23.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 9
+First device ID: 1
+Second device ID: 3
+Risk (1-100): 0
+Risk must be between 1 and 100.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 9
+First device ID: 1
+Second device ID: 1
+Risk (1-100): 5
+A device cannot be linked to itself.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 9
+First device ID: 1
+Second device ID: 77
+Risk (1-100): 5
+Both devices must exist.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 7
+New device ID: 1
+Name: Bad
+IP address: 1.1.1.1
+Vulnerability count: 0
+A device with ID 1 already exists.
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 0
+Goodbye.

@@ -1,0 +1,25 @@
+# Disconnected network: three separate segments plus one device with no links
+# Segment A: office
+DEVICE|201|Office Router|172.16.0.1|1
+DEVICE|202|Office Switch|172.16.0.2|0
+DEVICE|203|Reception PC|172.16.0.10|4
+DEVICE|204|Manager PC|172.16.0.11|3
+# Segment B: research lab
+DEVICE|205|Lab Router|172.16.1.1|2
+DEVICE|206|Lab Server|172.16.1.10|5
+DEVICE|207|Lab PC 1|172.16.1.20|6
+DEVICE|208|Lab PC 2|172.16.1.21|2
+# Segment C: building sensors
+DEVICE|209|Sensor Hub|172.16.2.1|7
+DEVICE|210|Door Controller|172.16.2.2|9
+# No links at all
+DEVICE|211|Standalone Kiosk|172.16.3.5|3
+LINK|201|202|1
+LINK|202|203|4
+LINK|202|204|3
+LINK|203|204|2
+LINK|205|206|3
+LINK|205|207|5
+LINK|206|208|2
+LINK|207|208|1
+LINK|209|210|4

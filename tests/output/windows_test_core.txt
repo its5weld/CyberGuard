@@ -1,0 +1,125 @@
+CyberGuard automated tests
+
+== Hash table (linear probing) ==
+Colliding keys: 1 and 10 (home slot 5)
+PASS  insert first colliding key
+PASS  insert second colliding key
+PASS  second colliding key needed more than one probe
+PASS  both colliding keys found with correct values
+PASS  second key stored away from its home slot
+PASS  duplicate key rejected
+PASS  unsuccessful search returns -1
+PASS  remove first colliding key
+PASS  removed key no longer found
+PASS  key after the removed one still found (tombstone keeps probe chain)
+PASS  removing a missing key fails
+PASS  re-insert after removal works
+PASS  table grows (rehash) and keeps all 40 entries
+
+== Original six-device network ==
+PASS  load original6.txt
+PASS  6 devices and 6 links
+PASS  hash search by ID 4 finds Database
+PASS  hash search by IP 192.168.1.5 finds device 5
+PASS  search for missing ID 42 fails
+PASS  search for missing IP fails
+PASS  Dijkstra 1 -> 6 total risk is 11
+PASS  DFS finds 1 segment
+PASS  MST total risk is 16
+PASS  AVL inorder lists devices sorted by ID
+
+== Isolation, recalculation and undo ==
+PASS  isolate Web Server (3)
+PASS  all three links of device 3 removed
+PASS  no neighbour still points to device 3 (both directions cut)
+PASS  after isolation there is no path 1 -> 6
+PASS  after isolation DFS finds 3 segments
+PASS  graph consistent after isolation
+PASS  isolating an already isolated device is refused
+PASS  undo isolation
+PASS  undo restored all three links
+PASS  path 1 -> 6 back to risk 11 after undo
+PASS  back to 1 segment after undo
+PASS  disconnect 4-6
+PASS  no path to 6 after disconnect
+PASS  undo disconnect restores 4-6
+PASS  connect 1-6 with risk 1
+PASS  new direct link gives path risk 1
+PASS  undo connect removes 1-6
+PASS  undo with empty stack is refused
+
+== Device removal ==
+PASS  remove Firewall (2)
+PASS  ID 2 no longer in hash table
+PASS  IP 192.168.1.2 no longer in hash table
+PASS  5 devices and 3 links left
+PASS  every other device still found by hash ID
+PASS  AVL no longer lists device 2
+PASS  AVL still balanced
+PASS  no link points to the removed device
+PASS  router is now cut off: 2 segments
+PASS  no path 1 -> 6 without the firewall
+PASS  path 5 -> 6 recalculated: 5-3-4-6 risk 12
+PASS  removing it again fails
+PASS  cannot link to a removed device
+PASS  add new device 7 after removal
+PASS  removed IP can be reused
+PASS  undo add of device 8
+PASS  undo add of device 7
+PASS  undo removal of device 2
+PASS  device 2 back in both hash tables
+PASS  all three links of device 2 restored
+PASS  path and segments back to normal
+PASS  AVL and graph consistent after undo
+
+== Disconnected network ==
+PASS  load disconnected.txt
+PASS  11 devices
+PASS  DFS finds 4 segments (3 groups + standalone kiosk)
+PASS  Dijkstra reports no path between segments
+PASS  Dijkstra inside a segment: 205 -> 208 risk 5
+PASS  minimum spanning forest total risk is 16
+PASS  BFS from 206 reaches 4 of 11
+PASS  BFS from standalone kiosk reaches only itself
+
+== Larger 20-device network ==
+PASS  load large20.txt
+PASS  20 devices and 28 links
+PASS  one connected segment
+PASS  MST keeps 19 links for 20 devices
+PASS  path 101 -> 109 risk 10 (through the core switch)
+PASS  isolating core switch cuts its links
+PASS  path 101 -> 109 recalculated around the switch: risk 15
+PASS  HR workstation 115 has no path once the switch is isolated
+PASS  undo restores the original path cost
+PASS  removing core switch keeps structures consistent
+PASS  network splits after removing core switch
+
+== Alerts, tasks, sorting, AVL ==
+PASS  max heap order: 9, 9 (arrival order), 5, 3
+PASS  severity 11 rejected
+PASS  alert for missing device rejected
+PASS  task queue is first in, first out
+PASS  task queue stops at capacity 20
+PASS  bubble sort ranks Workstation first and Firewall last
+PASS  AVL stays balanced with 100 sorted inserts
+PASS  AVL balanced after 50 removals
+
+== Invalid input ==
+PASS  'abc' is not a number
+PASS  '12x' is not a number
+PASS  empty text is not a number
+PASS  ' 42 ' is read as 42
+PASS  negative ID rejected
+PASS  duplicate ID rejected
+PASS  duplicate IP rejected
+PASS  negative vulnerability count rejected
+PASS  self link rejected
+PASS  risk 0 rejected
+PASS  duplicate link rejected
+PASS  link to missing device rejected
+PASS  disconnecting unlinked devices rejected
+PASS  missing network file reported
+PASS  network unchanged after invalid operations
+
+Result: 105 passed, 0 failed

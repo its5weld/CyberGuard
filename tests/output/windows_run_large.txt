@@ -1,0 +1,535 @@
+CyberGuard - Network Defense Simulator
+Loaded 6 devices and 6 links from original6.txt
+
+================ CyberGuard Menu ================
+Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 1
+  1 = original 6-device network
+  2 = larger 20-device network
+  3 = disconnected network
+  or type a file path
+Network: 2
+Loaded 20 devices and 28 links from large20.txt
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 4
+--- Network connections (28 links) ---
+101 Edge Router: 103(risk 2) 104(risk 3) 105(risk 6) 
+102 Core Switch: 103(risk 2) 104(risk 2) 105(risk 4) 106(risk 3) 107(risk 3) 111(risk 4) 112(risk 5) 113(risk 1) 115(risk 7) 116(risk 6) 117(risk 8) 
+103 Firewall A: 101(risk 2) 102(risk 2) 
+104 Firewall B: 101(risk 3) 102(risk 2) 
+105 VPN Gateway: 101(risk 6) 102(risk 4) 118(risk 2) 
+106 Web Server 1: 102(risk 3) 108(risk 4) 112(risk 6) 
+107 Web Server 2: 102(risk 3) 108(risk 2) 
+108 App Server: 106(risk 4) 107(risk 2) 109(risk 5) 117(risk 5) 
+109 Database Primary: 108(risk 5) 110(risk 1) 114(risk 3) 
+110 Database Replica: 109(risk 1) 119(risk 3) 
+111 File Server: 102(risk 4) 119(risk 2) 
+112 Mail Server: 102(risk 5) 106(risk 6) 
+113 DNS Server: 102(risk 1) 114(risk 2) 
+114 Domain Controller: 113(risk 2) 109(risk 3) 118(risk 4) 
+115 HR Workstation: 102(risk 7) 120(risk 9) 
+116 Finance Workstation: 102(risk 6) 120(risk 9) 
+117 Dev Workstation: 102(risk 8) 108(risk 5) 
+118 Admin Laptop: 105(risk 2) 114(risk 4) 
+119 Backup Server: 111(risk 2) 110(risk 3) 
+120 Printer: 115(risk 9) 116(risk 9) 
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 101 103 102 104 105 118 114 113 109 108 106 112 107 117 110 119 111 115 120 116
+Total segments: 1
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 16
+--- Secure backbone: minimum spanning tree (Kruskal) ---
+102 Core Switch - 113 DNS Server (risk 1)
+109 Database Primary - 110 Database Replica (risk 1)
+101 Edge Router - 103 Firewall A (risk 2)
+102 Core Switch - 103 Firewall A (risk 2)
+102 Core Switch - 104 Firewall B (risk 2)
+105 VPN Gateway - 118 Admin Laptop (risk 2)
+107 Web Server 2 - 108 App Server (risk 2)
+111 File Server - 119 Backup Server (risk 2)
+113 DNS Server - 114 Domain Controller (risk 2)
+102 Core Switch - 106 Web Server 1 (risk 3)
+102 Core Switch - 107 Web Server 2 (risk 3)
+109 Database Primary - 114 Domain Controller (risk 3)
+110 Database Replica - 119 Backup Server (risk 3)
+102 Core Switch - 105 VPN Gateway (risk 4)
+102 Core Switch - 112 Mail Server (risk 5)
+108 App Server - 117 Dev Workstation (risk 5)
+102 Core Switch - 116 Finance Workstation (risk 6)
+102 Core Switch - 115 HR Workstation (risk 7)
+115 HR Workstation - 120 Printer (risk 9)
+Links kept: 19 of 28. Total backbone risk: 64
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 101
+Destination device ID: 109
+--- Lowest-risk path 101 -> 109 (Dijkstra) ---
+Edge Router (101) -> Firewall A (103) -> Core Switch (102) -> DNS Server (113) -> Domain Controller (114) -> Database Primary (109)
+Total risk: 10
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 13
+Compromised device ID: 115
+--- Reachability from HR Workstation (BFS) ---
+HR Workstation (ID 115) | hops: 0
+Core Switch (ID 102) | hops: 1
+Printer (ID 120) | hops: 1
+Firewall A (ID 103) | hops: 2
+Firewall B (ID 104) | hops: 2
+VPN Gateway (ID 105) | hops: 2
+Web Server 1 (ID 106) | hops: 2
+Web Server 2 (ID 107) | hops: 2
+File Server (ID 111) | hops: 2
+Mail Server (ID 112) | hops: 2
+DNS Server (ID 113) | hops: 2
+Finance Workstation (ID 116) | hops: 2
+Dev Workstation (ID 117) | hops: 2
+Edge Router (ID 101) | hops: 3
+Admin Laptop (ID 118) | hops: 3
+App Server (ID 108) | hops: 3
+Backup Server (ID 119) | hops: 3
+Domain Controller (ID 114) | hops: 3
+Database Primary (ID 109) | hops: 4
+Database Replica (ID 110) | hops: 4
+Reachable: 20 of 20 devices.
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 11
+Compromised device ID: 102
+Isolated device 102 (Core Switch): cut 11 link(s): 102-103 102-104 102-105 102-106 102-107 102-111 102-112 102-113 102-115 102-116 102-117
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 101
+Destination device ID: 109
+--- Lowest-risk path 101 -> 109 (Dijkstra) ---
+Edge Router (101) -> VPN Gateway (105) -> Admin Laptop (118) -> Domain Controller (114) -> Database Primary (109)
+Total risk: 15
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 115
+Destination device ID: 110
+--- Lowest-risk path 115 -> 110 (Dijkstra) ---
+No available path: the devices are in different segments.
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 101 103 104 105 118 114 113 109 108 106 112 107 117 110 119 111
+Segment 2: 102
+Segment 3: 115 120 116
+Total segments: 3
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: reconnected device 102 (11 link(s) restored).
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 15
+Start device ID: 101
+Destination device ID: 109
+--- Lowest-risk path 101 -> 109 (Dijkstra) ---
+Edge Router (101) -> Firewall A (103) -> Core Switch (102) -> DNS Server (113) -> Domain Controller (114) -> Database Primary (109)
+Total risk: 10
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 8
+Device ID to remove: 102
+Removed device 102 (Core Switch) and 11 link(s).
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 19 | links: 17 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 101 103 104 105 118 114 113 109 108 106 112 107 117 110 119 111
+Segment 2: 115 120 116
+Total segments: 2
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 19 | links: 17 | alerts: 0 | tasks: 0 | undo steps: 1
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 12
+Undo: restored device 102 (Core Switch) and 11 link(s).
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 14
+--- Network segments (DFS) ---
+Segment 1: 101 103 102 104 105 118 114 113 109 108 106 112 107 117 110 119 111 115 120 116
+Total segments: 1
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 3
+--- Devices ranked by vulnerabilities (bubble sort) ---
+1. Printer (ID 120): 8
+2. Dev Workstation (ID 117): 7
+3. HR Workstation (ID 115): 6
+4. File Server (ID 111): 5
+5. Finance Workstation (ID 116): 5
+6. Web Server 1 (ID 106): 4
+7. Mail Server (ID 112): 4
+8. VPN Gateway (ID 105): 3
+9. App Server (ID 108): 3
+10. Admin Laptop (ID 118): 3
+11. Web Server 2 (ID 107): 2
+12. Database Primary (ID 109): 2
+13. Domain Controller (ID 114): 2
+14. Edge Router (ID 101): 1
+15. Firewall B (ID 104): 1
+16. Database Replica (ID 110): 1
+17. DNS Server (ID 113): 1
+18. Backup Server (ID 119): 1
+19. Core Switch (ID 102): 0
+20. Firewall A (ID 103): 0
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 23
+ID hash table (capacity 47, entries 20, tombstones 0)
+  [0] -
+  [1] -
+  [2] -
+  [3] -
+  [4] -
+  [5] -
+  [6] -
+  [7] -
+  [8] -
+  [9] -
+  [10] -
+  [11] 110 -> device #9
+  [12] 111 -> device #10
+  [13] 112 -> device #11
+  [14] 113 -> device #12
+  [15] 114 -> device #13
+  [16] 115 -> device #14
+  [17] 116 -> device #15
+  [18] 117 -> device #16
+  [19] 118 -> device #17
+  [20] 119 -> device #18
+  [21] -
+  [22] -
+  [23] -
+  [24] -
+  [25] -
+  [26] -
+  [27] -
+  [28] 101 -> device #0
+  [29] 102 -> device #1
+  [30] 103 -> device #2
+  [31] 104 -> device #3
+  [32] 105 -> device #4
+  [33] 106 -> device #5
+  [34] 107 -> device #6
+  [35] 108 -> device #7
+  [36] 109 -> device #8
+  [37] -
+  [38] -
+  [39] -
+  [40] -
+  [41] -
+  [42] 120 -> device #19
+  [43] -
+  [44] -
+  [45] -
+  [46] -
+IP hash table (capacity 47, entries 20, tombstones 0)
+  [0] 10.0.1.11 -> device #6
+  [1] -
+  [2] -
+  [3] -
+  [4] -
+  [5] -
+  [6] -
+  [7] 10.0.2.30 -> device #18
+  [8] -
+  [9] -
+  [10] -
+  [11] -
+  [12] -
+  [13] -
+  [14] 10.0.1.30 -> device #11
+  [15] 10.0.3.50 -> device #19
+  [16] -
+  [17] 10.0.3.21 -> device #14
+  [18] 10.0.3.22 -> device #15
+  [19] 10.0.3.23 -> device #16
+  [20] 10.0.3.24 -> device #17
+  [21] -
+  [22] -
+  [23] 10.0.2.20 -> device #10
+  [24] -
+  [25] -
+  [26] -
+  [27] -
+  [28] -
+  [29] 10.0.2.5 -> device #13
+  [30] 10.0.1.20 -> device #7
+  [31] 10.0.0.1 -> device #0   (home slot 30, moved by collision)
+  [32] 10.0.0.2 -> device #1   (home slot 31, moved by collision)
+  [33] 10.0.0.3 -> device #2   (home slot 32, moved by collision)
+  [34] 10.0.0.4 -> device #3   (home slot 33, moved by collision)
+  [35] 10.0.0.5 -> device #4   (home slot 34, moved by collision)
+  [36] -
+  [37] -
+  [38] -
+  [39] 10.0.2.10 -> device #8
+  [40] 10.0.2.11 -> device #9
+  [41] 10.0.0.53 -> device #12   (home slot 39, moved by collision)
+  [42] -
+  [43] -
+  [44] -
+  [45] -
+  [46] 10.0.1.10 -> device #5
+
+================ CyberGuard Menu ================
+Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
+ 1  Load network file          12  Undo last action
+ 2  List devices by ID (AVL)   13  Reachability (BFS)
+ 3  Rank by vulnerability      14  Network segments (DFS)
+ 4  Show connections           15  Lowest-risk path (Dijkstra)
+ 5  Search device by ID        16  Secure backbone (MST)
+ 6  Search device by IP        17  Add security alert
+ 7  Add device                 18  Show alerts
+ 8  Remove device              19  Process next alert
+ 9  Connect devices            20  Process all alerts
+10  Disconnect devices         21  Add ordinary task
+11  Isolate compromised device 22  Run next task / show tasks
+23  Show hash tables            0  Exit
+Choose an option: 0
+Goodbye.
