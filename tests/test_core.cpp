@@ -46,6 +46,11 @@ int mstTotal(Network& net) {
     return net.minimumSpanningTree(quiet);
 }
 
+int primTotal(Network& net) {
+    stringstream quiet;
+    return net.primMST(quiet);
+}
+
 bool sortedById(Network& net) {
     vector<int> order;
     net.tree.inorder(order);
@@ -129,6 +134,7 @@ void testOriginalNetwork() {
     check(pathRisk(net, 1, 6) == 11, "Dijkstra 1 -> 6 total risk is 11");
     check(segmentCount(net) == 1, "DFS finds 1 segment");
     check(mstTotal(net) == 16, "MST total risk is 16");
+    check(primTotal(net) == 16, "Prim MST total risk is also 16");
     check(sortedById(net), "AVL inorder lists devices sorted by ID");
 }
 
@@ -139,6 +145,7 @@ void testIsolationAndUndo() {
     stringstream quiet;
 
     check(net.isolate(3, quiet), "isolate Web Server (3)");
+    check(primTotal(net) == mstTotal(net), "Prim and Kruskal agree after isolation (forest)");
     check(!net.hasLink(2, 3) && !net.hasLink(3, 4) && !net.hasLink(3, 5),
           "all three links of device 3 removed");
     bool noBackRefs = true;
@@ -214,6 +221,7 @@ void testDisconnected() {
     check(pathRisk(net, 201, 206) == -1, "Dijkstra reports no path between segments");
     check(pathRisk(net, 205, 208) == 5, "Dijkstra inside a segment: 205 -> 208 risk 5");
     check(mstTotal(net) == 16, "minimum spanning forest total risk is 16");
+    check(primTotal(net) == 16, "Prim forest total risk is also 16");
     stringstream out;
     net.reachability(206, out);
     check(out.str().find("Reachable: 4 of 11") != string::npos, "BFS from 206 reaches 4 of 11");
@@ -231,6 +239,10 @@ void testLargeNetwork() {
     stringstream mst;
     net.minimumSpanningTree(mst);
     check(mst.str().find("Links kept: 19 of 28") != string::npos, "MST keeps 19 links for 20 devices");
+    stringstream prim;
+    int primRisk = net.primMST(prim);
+    check(prim.str().find("Links kept: 19.") != string::npos && primRisk == mstTotal(net),
+          "Prim keeps 19 links with the same total as Kruskal");
     int before = pathRisk(net, 101, 109);
     check(before == 10, "path 101 -> 109 risk 10 (through the core switch)");
     stringstream quiet;

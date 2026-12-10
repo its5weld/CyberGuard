@@ -7,7 +7,7 @@ Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -29,7 +29,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -66,7 +66,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -85,7 +85,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -116,13 +116,37 @@ Choose an option: 16
 115 HR Workstation - 120 Printer (risk 9)
 Links kept: 19 of 28. Total backbone risk: 64
 
+--- Secure backbone: minimum spanning tree (Prim) ---
+101 Edge Router - 103 Firewall A (risk 2)
+103 Firewall A - 102 Core Switch (risk 2)
+102 Core Switch - 113 DNS Server (risk 1)
+102 Core Switch - 104 Firewall B (risk 2)
+113 DNS Server - 114 Domain Controller (risk 2)
+102 Core Switch - 106 Web Server 1 (risk 3)
+102 Core Switch - 107 Web Server 2 (risk 3)
+107 Web Server 2 - 108 App Server (risk 2)
+114 Domain Controller - 109 Database Primary (risk 3)
+109 Database Primary - 110 Database Replica (risk 1)
+110 Database Replica - 119 Backup Server (risk 3)
+119 Backup Server - 111 File Server (risk 2)
+102 Core Switch - 105 VPN Gateway (risk 4)
+105 VPN Gateway - 118 Admin Laptop (risk 2)
+102 Core Switch - 112 Mail Server (risk 5)
+108 App Server - 117 Dev Workstation (risk 5)
+102 Core Switch - 116 Finance Workstation (risk 6)
+102 Core Switch - 115 HR Workstation (risk 7)
+116 Finance Workstation - 120 Printer (risk 9)
+Links kept: 19. Total backbone risk: 64
+
+Kruskal total 64, Prim total 64: same minimum total risk
+
 ================ CyberGuard Menu ================
 Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo steps: 0
  1  Load network file          12  Undo last action
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -143,7 +167,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -182,7 +206,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -200,7 +224,7 @@ Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -221,7 +245,7 @@ Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -241,7 +265,7 @@ Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -262,7 +286,7 @@ Network: large20.txt | devices: 20 | links: 17 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -279,7 +303,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -300,7 +324,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -318,7 +342,7 @@ Network: large20.txt | devices: 19 | links: 17 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -338,7 +362,7 @@ Network: large20.txt | devices: 19 | links: 17 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -355,7 +379,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -374,7 +398,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -411,7 +435,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert
@@ -523,7 +547,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
  2  List devices by ID (AVL)   13  Reachability (BFS)
  3  Rank by vulnerability      14  Network segments (DFS)
  4  Show connections           15  Lowest-risk path (Dijkstra)
- 5  Search device by ID        16  Secure backbone (MST)
+ 5  Search device by ID        16  Backbone (Kruskal + Prim)
  6  Search device by IP        17  Add security alert
  7  Add device                 18  Show alerts
  8  Remove device              19  Process next alert

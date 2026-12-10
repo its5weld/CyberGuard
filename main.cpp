@@ -53,7 +53,7 @@ void showMenu() {
          << " 2  List devices by ID (AVL)   13  Reachability (BFS)\n"
          << " 3  Rank by vulnerability      14  Network segments (DFS)\n"
          << " 4  Show connections           15  Lowest-risk path (Dijkstra)\n"
-         << " 5  Search device by ID        16  Secure backbone (MST)\n"
+         << " 5  Search device by ID        16  Backbone (Kruskal + Prim)\n"
          << " 6  Search device by IP        17  Add security alert\n"
          << " 7  Add device                 18  Show alerts\n"
          << " 8  Remove device              19  Process next alert\n"
@@ -162,7 +162,7 @@ int main(int argc, char* argv[]) {
                 net.lowestRiskPath(id, second, cout);
             break;
         case 16:
-            net.minimumSpanningTree(cout);
+            net.compareBackbones(cout);
             break;
         case 17:
             if (readInt("Severity (1-10): ", number) && readInt("Device ID: ", id) &&

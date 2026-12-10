@@ -26,10 +26,12 @@ PASS  search for missing IP fails
 PASS  Dijkstra 1 -> 6 total risk is 11
 PASS  DFS finds 1 segment
 PASS  MST total risk is 16
+PASS  Prim MST total risk is also 16
 PASS  AVL inorder lists devices sorted by ID
 
 == Isolation, recalculation and undo ==
 PASS  isolate Web Server (3)
+PASS  Prim and Kruskal agree after isolation (forest)
 PASS  all three links of device 3 removed
 PASS  no neighbour still points to device 3 (both directions cut)
 PASS  after isolation there is no path 1 -> 6
@@ -79,6 +81,7 @@ PASS  DFS finds 4 segments (3 groups + standalone kiosk)
 PASS  Dijkstra reports no path between segments
 PASS  Dijkstra inside a segment: 205 -> 208 risk 5
 PASS  minimum spanning forest total risk is 16
+PASS  Prim forest total risk is also 16
 PASS  BFS from 206 reaches 4 of 11
 PASS  BFS from standalone kiosk reaches only itself
 
@@ -87,6 +90,7 @@ PASS  load large20.txt
 PASS  20 devices and 28 links
 PASS  one connected segment
 PASS  MST keeps 19 links for 20 devices
+PASS  Prim keeps 19 links with the same total as Kruskal
 PASS  path 101 -> 109 risk 10 (through the core switch)
 PASS  isolating core switch cuts its links
 PASS  path 101 -> 109 recalculated around the switch: risk 15
@@ -122,4 +126,4 @@ PASS  disconnecting unlinked devices rejected
 PASS  missing network file reported
 PASS  network unchanged after invalid operations
 
-Result: 105 passed, 0 failed
+Result: 109 passed, 0 failed

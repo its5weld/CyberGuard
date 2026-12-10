@@ -175,8 +175,8 @@ void runAction(int button) {
             net.lowestRiskPath(id, second, out);
         break;
     case BTN_MST:
-        title = "Secure backbone (Kruskal MST)";
-        net.minimumSpanningTree(out);
+        title = "Secure backbone (Kruskal and Prim MST)";
+        net.compareBackbones(out);
         break;
     case BTN_ADD_ALERT:
         title = "Add security alert (max heap)";

@@ -66,10 +66,9 @@ public:
     }
 
     int capacity() const { return (int)table.size(); }
-    int size() const { return count; }
 
     int homeIndex(const string& key) const {
-        unsigned long h = 0;
+        unsigned int h = 0;
         for (char c : key)
             h = h * 31 + (unsigned char)c;
         return (int)(h % table.size());
@@ -956,6 +955,58 @@ public:
             out << "The network is disconnected: this is a minimum spanning forest with "
                 << components << " separate parts.\n";
         return total;
+    }
+
+    // Prim's minimum spanning tree: grow the tree from one device, always
+    // adding the cheapest link to a device not yet in the tree. When a part
+    // of the network is finished, start again from the next unvisited device.
+    int primMST(ostream& out) const {
+        int n = (int)devices.size();
+        vector<bool> inTree(n, false);
+        vector<int> best(n, INT_MAX);     // cheapest known link into the tree
+        vector<int> from(n, -1);          // device at the other end of that link
+
+        out << "--- Secure backbone: minimum spanning tree (Prim) ---\n";
+        int total = 0, used = 0;
+        for (int round = 0; round < n; round++) {
+            int current = -1;
+            for (int i = 0; i < n; i++)
+                if (devices[i].active && !inTree[i] && best[i] != INT_MAX &&
+                    (current == -1 || best[i] < best[current]))
+                    current = i;
+            if (current == -1) {          // start a new part of the network
+                for (int i = 0; i < n && current == -1; i++)
+                    if (devices[i].active && !inTree[i])
+                        current = i;
+                if (current == -1)
+                    break;
+            }
+            inTree[current] = true;
+            if (from[current] != -1) {
+                total += best[current];
+                used++;
+                out << devices[from[current]].id << " " << devices[from[current]].name << " - "
+                    << devices[current].id << " " << devices[current].name
+                    << " (risk " << best[current] << ")\n";
+            }
+            for (const Edge& e : adj[current]) {
+                if (!inTree[e.to] && e.risk < best[e.to]) {
+                    best[e.to] = e.risk;
+                    from[e.to] = current;
+                }
+            }
+        }
+        out << "Links kept: " << used << ". Total backbone risk: " << total << "\n";
+        return total;
+    }
+
+    // Runs Kruskal and Prim and compares their total risk.
+    void compareBackbones(ostream& out) const {
+        int kruskal = minimumSpanningTree(out);
+        out << "\n";
+        int prim = primMST(out);
+        out << "\nKruskal total " << kruskal << ", Prim total " << prim << ": "
+            << (kruskal == prim ? "same minimum total risk" : "DIFFERENT totals") << "\n";
     }
 
     // ---------------- alerts (max heap) ----------------
