@@ -39,7 +39,7 @@ Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 0 | undo ste
 11  Isolate compromised device 22  Run next task / show tasks
 23  Show hash tables            0  Exit
 Choose an option: 3
---- Devices ranked by vulnerabilities (bubble sort) ---
+--- Devices ranked by vulnerabilities (insertion sort) ---
 1. Workstation (ID 5): 4
 2. Web Server (ID 3): 3
 3. Database (ID 4): 2

@@ -1,6 +1,4 @@
-// CyberGuard automated tests
-// Build:  g++ -std=c++17 -O2 -static -o test_core.exe tests/test_core.cpp
-// Run from the project folder so the data files are found.
+// CyberGuard automated tests. Run from the project folder so the data files are found.
 
 #include "../include/cyberguard.h"
 
@@ -287,7 +285,7 @@ void testAlertsTasksSorting() {
     net.rankByVulnerability(rank);
     string r = rank.str();
     check(r.find("1. Workstation") != string::npos && r.find("6. Firewall") != string::npos,
-          "bubble sort ranks Workstation first and Firewall last");
+          "insertion sort ranks Workstation first and Firewall last");
 
     AVLTree tree;
     for (int i = 1; i <= 100; i++)

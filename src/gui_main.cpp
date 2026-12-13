@@ -5,8 +5,6 @@
 // A plain Win32 window. Every button calls the same Network functions
 // from include/cyberguard.h that the console program uses, and shows
 // their real output.
-//
-// Build:  g++ -std=c++17 -O2 -static -mwindows -o CyberGuardGUI.exe src/gui_main.cpp -lgdi32
 
 #include <windows.h>
 #include "../include/cyberguard.h"
@@ -214,7 +212,7 @@ void runAction(int button) {
         net.listById(out);
         break;
     case BTN_RANK:
-        title = "Rank by vulnerability (bubble sort)";
+        title = "Rank by vulnerability (insertion sort)";
         net.rankByVulnerability(out);
         break;
     case BTN_CONNECTIONS:

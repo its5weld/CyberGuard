@@ -101,14 +101,7 @@ public:
             if (table[i].state == DELETED && firstDeleted == -1)
                 firstDeleted = i;
         }
-
-        if (firstDeleted != -1) {
-            table[firstDeleted] = {key, value, OCCUPIED};
-            deletedCount--;
-            count++;
-            return true;
-        }
-        return false;
+        return false;   // not reached: the 75% limit always leaves an empty slot
     }
 
     // Returns the slot holding the key, or -1.
@@ -500,7 +493,7 @@ public:
         return total / 2;
     }
 
-    // Hash-based lookups (replace the old linear search)
+    // Hash-based lookups
     int indexOfId(int id) { return idTable.find(to_string(id)); }
     int indexOfIp(const string& ip) { return ipTable.find(ip); }
 
@@ -759,25 +752,26 @@ public:
             printDevice(index, out);
     }
 
-    // Bubble sort (kept from Part 2): most vulnerable first, ties by ID.
+    // Insertion sort: most vulnerable first, ties by ID.
     void rankByVulnerability(ostream& out) const {
         vector<Device> sorted;
         for (const Device& d : devices)
             if (d.active)
                 sorted.push_back(d);
 
-        for (int i = 0; i < (int)sorted.size() - 1; i++) {
-            for (int j = 0; j < (int)sorted.size() - i - 1; j++) {
-                bool outOfOrder =
-                    sorted[j].vulnerabilities < sorted[j + 1].vulnerabilities ||
-                    (sorted[j].vulnerabilities == sorted[j + 1].vulnerabilities &&
-                     sorted[j].id > sorted[j + 1].id);
-                if (outOfOrder)
-                    swap(sorted[j], sorted[j + 1]);
+        for (int i = 1; i < (int)sorted.size(); i++) {
+            Device key = sorted[i];
+            int j = i - 1;
+            while (j >= 0 && (sorted[j].vulnerabilities < key.vulnerabilities ||
+                              (sorted[j].vulnerabilities == key.vulnerabilities &&
+                               sorted[j].id > key.id))) {
+                sorted[j + 1] = sorted[j];
+                j--;
             }
+            sorted[j + 1] = key;
         }
 
-        out << "--- Devices ranked by vulnerabilities (bubble sort) ---\n";
+        out << "--- Devices ranked by vulnerabilities (insertion sort) ---\n";
         if (sorted.empty())
             out << "(no devices)\n";
         for (int i = 0; i < (int)sorted.size(); i++)

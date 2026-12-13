@@ -105,7 +105,7 @@ PASS  severity 11 rejected
 PASS  alert for missing device rejected
 PASS  task queue is first in, first out
 PASS  task queue stops at capacity 20
-PASS  bubble sort ranks Workstation first and Firewall last
+PASS  insertion sort ranks Workstation first and Firewall last
 PASS  AVL stays balanced with 100 sorted inserts
 PASS  AVL balanced after 50 removals
 

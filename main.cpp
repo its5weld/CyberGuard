@@ -2,9 +2,8 @@
 // CS1121 Computer Science II - Final Project
 // Khalid Alhamami
 //
-// Build:  g++ -std=c++17 -O2 -static -o CyberGuard.exe main.cpp
-// Run:    CyberGuard.exe              (interactive menu)
-//         CyberGuard.exe --echo < tests\test_script.txt   (scripted run, inputs echoed)
+// --echo prints each input line, for scripted runs:
+//   CyberGuard.exe --echo < tests\script_original.txt
 
 #include "include/cyberguard.h"
 

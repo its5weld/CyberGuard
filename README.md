@@ -8,8 +8,8 @@ vertices, links have a risk score) and helps an administrator respond to an
 attack: find devices, rank alerts, see what a compromised device can reach,
 isolate it, and find low-risk routes and a low-risk backbone.
 
-The console program (`main.cpp`) and the Windows interface (`src/gui_main.cpp`)
-use the same code in `include/cyberguard.h`.
+It has a console program (`main.cpp`) and a Windows interface
+(`src/gui_main.cpp`). Both use the same code in `include/cyberguard.h`.
 
 ## Features
 
@@ -36,39 +36,30 @@ use the same code in `include/cyberguard.h`.
 | DFS | Network segments |
 | Dijkstra | Lowest-risk path |
 | Kruskal (union-find) and Prim | Minimum spanning tree / forest |
-| Bubble sort | Ranking by vulnerability |
+| Insertion sort | Ranking by vulnerability |
 
 ## Requirements
 
-C++17 compiler. Tested on Windows with MSYS2 MinGW-w64 g++. The Windows
-interface needs Windows; the console program and tests also build on Linux.
+Windows with MSYS2 MinGW-w64 `g++` (C++17), either on PATH or installed in
+`C:\msys64\ucrt64`.
 
 ## Build
 
-Double-click `tools\build.bat`, or from the project folder:
-
-```
-g++ -std=c++17 -O2 -static -o build\CyberGuard.exe main.cpp
-g++ -std=c++17 -O2 -static -mwindows -o build\CyberGuardGUI.exe src\gui_main.cpp -lgdi32
-g++ -std=c++17 -O2 -static -o build\test_core.exe tests\test_core.cpp
-```
-
-(`tools\build.bat` creates the `build` folder and uses `C:\msys64\ucrt64\bin`
-if `g++` is not on PATH.)
+Run `tools\build.bat`. It creates `build\CyberGuard.exe` (console),
+`build\CyberGuardGUI.exe` (Windows interface) and `build\test_core.exe` (tests).
 
 ## Run
 
-Run from the project folder so the `data` folder is found.
+Run the programs from the project folder so the `data` folder is found.
 
-- Console: `build\CyberGuard.exe` – choose options by number; option 1 loads
+- Console: `build\CyberGuard.exe`. Choose options by number; option 1 loads
   another network.
-- Windows interface: `build\CyberGuardGUI.exe` – load a network with the buttons
-  at the top, click a device to fill *Device ID*, fill the other boxes an
-  action needs (second ID, risk/severity, name, IP, vulnerabilities, text) and
-  click the action button. The output box shows the result.
-- Tests: `build\test_core.exe`, or `tools\run_tests.bat` to run the tests and
-  the three scripted console sessions (`tests\script_*.txt`) and save their
-  output in `tests\output\`.
+- Windows interface: `build\CyberGuardGUI.exe`. Load a network with the top
+  buttons, click a device to fill *Device ID*, fill any other boxes the action
+  needs and click the action button.
+- Tests: `tools\run_tests.bat` runs the automated tests and three scripted
+  console sessions (`tests\script_*.txt`) and saves the output in
+  `tests\output\`.
 
 ## Network file format
 

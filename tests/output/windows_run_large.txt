@@ -407,7 +407,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
 11  Isolate compromised device 22  Run next task / show tasks
 23  Show hash tables            0  Exit
 Choose an option: 3
---- Devices ranked by vulnerabilities (bubble sort) ---
+--- Devices ranked by vulnerabilities (insertion sort) ---
 1. Printer (ID 120): 8
 2. Dev Workstation (ID 117): 7
 3. HR Workstation (ID 115): 6
