@@ -56,7 +56,8 @@ Run the programs from the project folder so the `data` folder is found.
   another network.
 - Windows interface: `build\CyberGuardGUI.exe`. Load a network with the top
   buttons, click a device to fill *Device ID*, fill any other boxes the action
-  needs and click the action button.
+  needs and click the action button. To remove a device by IP, leave
+  *Device ID* empty and fill *IP address*.
 - Tests: `tools\run_tests.bat` runs the automated tests and three scripted
   console sessions (`tests\script_*.txt`) and saves the output in
   `tests\output\`.

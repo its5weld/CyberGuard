@@ -208,6 +208,12 @@ void testRemoval() {
           "all three links of device 2 restored");
     check(pathRisk(net, 1, 6) == 11 && segmentCount(net) == 1, "path and segments back to normal");
     check(sortedById(net) && graphConsistent(net), "AVL and graph consistent after undo");
+
+    check(net.removeDeviceByIp("192.168.1.4", quiet) && net.indexOfId(4) == -1 &&
+          net.indexOfIp("192.168.1.4") == -1, "remove Database by IP 192.168.1.4");
+    check(!net.removeDeviceByIp("10.9.9.9", quiet), "removing a missing IP fails");
+    check(net.undo(quiet) && net.hasLink(3, 4) && net.hasLink(4, 6) && graphConsistent(net),
+          "undo restores the device removed by IP and its links");
 }
 
 void testDisconnected() {

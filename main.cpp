@@ -130,8 +130,13 @@ int main(int argc, char* argv[]) {
                 net.addDevice(id, Network::trim(name), Network::trim(ip), number, cout);
             break;
         case 8:
-            if (readInt("Device ID to remove: ", id))
-                net.removeDevice(id, cout);
+            if (readLine("Device ID or IP address to remove: ", text)) {
+                text = Network::trim(text);
+                if (Network::toInt(text, id))
+                    net.removeDevice(id, cout);
+                else
+                    net.removeDeviceByIp(text, cout);
+            }
             break;
         case 9:
             if (readInt("First device ID: ", id) && readInt("Second device ID: ", second) &&

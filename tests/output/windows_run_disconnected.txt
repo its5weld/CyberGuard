@@ -313,7 +313,7 @@ Network: disconnected.txt | devices: 11 | links: 9 | alerts: 0 | tasks: 0 | undo
 11  Isolate compromised device 22  Run next task / show tasks
 23  Show hash tables            0  Exit
 Choose an option: 8
-Device ID to remove: 202
+Device ID or IP address to remove: 202
 Removed device 202 (Office Switch) and 3 link(s).
 
 ================ CyberGuard Menu ================

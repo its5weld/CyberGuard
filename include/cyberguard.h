@@ -605,6 +605,15 @@ public:
         return true;
     }
 
+    bool removeDeviceByIp(const string& ip, ostream& out) {
+        int index = indexOfIp(ip);
+        if (index == -1) {
+            out << "No device with IP " << ip << ".\n";
+            return false;
+        }
+        return removeDevice(devices[index].id, out);
+    }
+
     void searchById(int id, ostream& out) {
         int index = indexOfId(id);
         int probes = idTable.lastProbes;

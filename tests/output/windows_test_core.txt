@@ -73,6 +73,9 @@ PASS  device 2 back in both hash tables
 PASS  all three links of device 2 restored
 PASS  path and segments back to normal
 PASS  AVL and graph consistent after undo
+PASS  remove Database by IP 192.168.1.4
+PASS  removing a missing IP fails
+PASS  undo restores the device removed by IP and its links
 
 == Disconnected network ==
 PASS  load disconnected.txt
@@ -126,4 +129,4 @@ PASS  disconnecting unlinked devices rejected
 PASS  missing network file reported
 PASS  network unchanged after invalid operations
 
-Result: 109 passed, 0 failed
+Result: 112 passed, 0 failed

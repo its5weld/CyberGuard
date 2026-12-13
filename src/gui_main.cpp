@@ -132,7 +132,9 @@ void runAction(int button) {
         break;
     case BTN_REMOVE:
         title = "Remove device";
-        if (readNumber(inId, "Device ID", id, out))
+        if (getText(inId).empty() && !getText(inIp).empty())
+            net.removeDeviceByIp(getText(inIp), out);
+        else if (readNumber(inId, "Device ID", id, out))
             net.removeDevice(id, out);
         break;
     case BTN_CONNECT:

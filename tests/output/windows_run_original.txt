@@ -570,7 +570,7 @@ Network: original6.txt | devices: 6 | links: 6 | alerts: 0 | tasks: 1 | undo ste
 11  Isolate compromised device 22  Run next task / show tasks
 23  Show hash tables            0  Exit
 Choose an option: 8
-Device ID to remove: 2
+Device ID or IP address to remove: 2
 Removed device 2 (Firewall) and 3 link(s).
 
 ================ CyberGuard Menu ================

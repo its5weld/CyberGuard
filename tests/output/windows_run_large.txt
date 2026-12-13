@@ -333,7 +333,7 @@ Network: large20.txt | devices: 20 | links: 28 | alerts: 0 | tasks: 0 | undo ste
 11  Isolate compromised device 22  Run next task / show tasks
 23  Show hash tables            0  Exit
 Choose an option: 8
-Device ID to remove: 102
+Device ID or IP address to remove: 102
 Removed device 102 (Core Switch) and 11 link(s).
 
 ================ CyberGuard Menu ================
