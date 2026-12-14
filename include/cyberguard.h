@@ -139,8 +139,8 @@ public:
         return true;
     }
 
-    void clear(int newCapacity = 11) {
-        table.assign(newCapacity, {"", -1, EMPTY});
+    void clear() {
+        table.assign(11, {"", -1, EMPTY});
         count = 0;
         deletedCount = 0;
     }

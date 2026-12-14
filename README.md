@@ -48,6 +48,14 @@ Windows with MSYS2 MinGW-w64 `g++` (C++17), either on PATH or installed in
 Run `tools\build.bat`. It creates `build\CyberGuard.exe` (console),
 `build\CyberGuardGUI.exe` (Windows interface) and `build\test_core.exe` (tests).
 
+On any system with a C++17 `g++`, the console program can also be built and
+run from the project folder:
+
+```
+g++ -std=c++17 -o CyberGuard main.cpp
+./CyberGuard
+```
+
 ## Run
 
 Run the programs from the project folder so the `data` folder is found.
